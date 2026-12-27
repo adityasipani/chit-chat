@@ -17,4 +17,7 @@ const MessageSchema = mongoose.Schema(
   }
 );
 
+// Conversations are read by both users and sorted by time.
+MessageSchema.index({ users: 1, createdAt: 1 });
+
 module.exports = mongoose.model("Messages", MessageSchema);
